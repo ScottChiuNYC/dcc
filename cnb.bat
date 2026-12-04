@@ -1,5 +1,4 @@
-cmake --preset=vcpkg
-@REM cmake --build build --config Release
-@REM .\build\tests\cpp\Release\dcc_core_test.exe
-cmake --build build --config Debug
-.\build\tests\cpp\Debug\dcc_core_test.exe
+@echo off
+setlocal
+python "%~dp0scripts\build_debug.py"
+exit /b %ERRORLEVEL%

@@ -28,6 +28,8 @@ def main():
     tests = "windows-release-tests" if windows else "linux-release-tests"
     python_package = (project / "pyproject.toml").exists()
     if python_package:
+        # Keep Poetry and the native extension on the same Python minor/ABI.
+        run(["poetry", "env", "use", py], cwd=project, env=env)
         run(["poetry", "install", "--no-root", "--no-ansi"], cwd=project, env=env)
         options += [f"-DPython_EXECUTABLE:FILEPATH={py}"]
     run(["cmake", "--preset", configure, *options], cwd=project, env=env)

@@ -1,7 +1,4 @@
-#!/bin/bash
-
-cmake --preset=vcpkg-linux
-# cmake --build build --config Release
-# ./build/tests/cpp/Release/dcc_core_test
-cmake --build build --config Debug
-./build/tests/cpp/Debug/dcc_core_test
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec python3 "$root/scripts/build_debug.py"
