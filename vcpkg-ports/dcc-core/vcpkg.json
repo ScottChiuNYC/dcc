@@ -1,0 +1,10 @@
+{
+  "name": "dcc-core",
+  "version-string": "0.1.0",
+  "description": "Daily C++ Challenge",
+  "license": "MIT",
+  "dependencies": [
+    { "name": "vcpkg-cmake", "host": true },
+    { "name": "vcpkg-cmake-config", "host": true }
+  ]
+}

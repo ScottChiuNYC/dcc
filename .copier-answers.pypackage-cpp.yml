@@ -1,0 +1,14 @@
+# Changes here are overwritten by Copier. Do not edit manually.
+_commit: v1.0.0-11-g09cede1
+_src_path: gh:ScottChiuNYC/copier-pypackage-cpp
+author_email: you@example.com
+author_name: Your Name
+cmake_min_version: '3.25'
+cpp_standard: '23'
+description: Daily C++ Challenge
+module_name: dcc
+project_name: dcc
+project_slug: dcc
+python_version: '>=3.12'
+vcpkg_port_name: dcc-core
+version: 0.1.0

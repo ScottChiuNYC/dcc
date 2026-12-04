@@ -2,34 +2,36 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "C/C++: cl.exe build active file",
+            "label": "CMake: configure (Windows)",
             "type": "shell",
-            "command": "cl.exe",
+            "command": "cmake",
             "args": [
-                "/nologo",
-                "/EHsc",
-                "/Zi",
-                "/std:c++latest",
-                "${file}",
-                "/Fe:${fileDirname}\\${fileBasenameNoExtension}.exe"
+                "--preset",
+                "windows-vcpkg"
             ],
-            "problemMatcher": ["$msCompile"]
-        }, 
+            "problemMatcher": [
+                "$msCompile"
+            ]
+        },
         {
             "label": "CMake: build (Debug)",
             "type": "shell",
             "command": "cmake",
             "args": [
                 "--build",
-                "${workspaceFolder}/build",
-                "--config",
-                "Debug"
+                "--preset",
+                "windows-debug"
+            ],
+            "dependsOn": [
+                "CMake: configure (Windows)"
             ],
             "group": {
                 "kind": "build",
                 "isDefault": true
             },
-            "problemMatcher": ["$msCompile"]
+            "problemMatcher": [
+                "$msCompile"
+            ]
         },
         {
             "label": "CMake: build (Release)",
@@ -37,22 +39,52 @@
             "command": "cmake",
             "args": [
                 "--build",
-                "${workspaceFolder}/build",
-                "--config",
-                "Release"
+                "--preset",
+                "windows-release"
+            ],
+            "dependsOn": [
+                "CMake: configure (Windows)"
             ],
             "group": "build",
-            "problemMatcher": ["$msCompile"]
+            "problemMatcher": [
+                "$msCompile"
+            ]
         },
         {
-            "label": "CMake: config and build",
+            "label": "CTest: run (Debug)",
             "type": "shell",
-            "command": "cmake",
+            "command": "ctest",
             "args": [
-                "--preset=vcpkg"
+                "--preset",
+                "windows-debug-tests"
             ],
-            "group": "build",
-            "dependsOn": ["CMake: build (Debug)"]
+            "dependsOn": [
+                "CMake: build (Debug)"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "Scratch: build active C++ (Windows)",
+            "type": "shell",
+            "command": "${workspaceFolder}\\scripts\\build_scratch.bat",
+            "args": [
+                "${file}"
+            ],
+            "problemMatcher": [
+                "$msCompile"
+            ]
+        },
+        {
+            "label": "Scratch: build active C++ (Linux)",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder}/scripts/build_scratch.sh",
+                "${file}"
+            ],
+            "problemMatcher": [
+                "$gcc"
+            ]
         }
     ]
 }

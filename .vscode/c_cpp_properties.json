@@ -4,7 +4,7 @@
             "name": "x64-windows",
             "includePath": [
                 "${workspaceFolder}/**",
-                "${workspaceFolder}/build/vcpkg_installed/x64-windows/include"
+                "${workspaceFolder}/build/windows-vcpkg/vcpkg_installed/x64-windows/include"
             ],
             "defines": [],
             "compilerPath": "cl.exe",

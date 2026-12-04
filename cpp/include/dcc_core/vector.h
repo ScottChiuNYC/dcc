@@ -1,6 +1,8 @@
 #ifndef DCC_CORE_VECTOR_H
 #define DCC_CORE_VECTOR_H
 
+#include <cstddef>
+
 class Vector {
   int* data_ = nullptr;
   size_t size_ = 0;

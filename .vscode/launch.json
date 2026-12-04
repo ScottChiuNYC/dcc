@@ -1,29 +1,34 @@
 {
-    // Use IntelliSense to learn about possible attributes.
-    // Hover to view descriptions of existing attributes.
-    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
-        {
-            "name": "Run current C++ file",
-            "type": "cppvsdbg",
-            "request": "launch",
-            "program": "${fileDirname}\\${fileBasenameNoExtension}.exe",
-            "cwd": "${fileDirname}",
-            "preLaunchTask": "C/C++: cl.exe build active file",
-            "console": "integratedTerminal"
-        }, 
         {
             "name": "C++ Launch (Windows)",
             "type": "cppvsdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/build/tests/cpp/Debug/dcc_core_test.exe",
-            // "args": [],
+            "program": "${workspaceFolder}/build/windows-vcpkg/tests/cpp/Debug/dcc_core_test.exe",
             "stopAtEntry": false,
-            // "preLaunchTask": "CMake: config and build",
             "preLaunchTask": "CMake: build (Debug)",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "Run current C++ file",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}\\build\\scratch\\${fileBasenameNoExtension}.exe",
             "cwd": "${workspaceFolder}",
-            // "environment": [],
+            "preLaunchTask": "Scratch: build active C++ (Windows)",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Scratch: active C++ file (Linux)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/scratch/${fileBasenameNoExtension}",
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "Scratch: build active C++ (Linux)",
+            "MIMode": "gdb",
+            "miDebuggerPath": "gdb",
+            "externalConsole": false
         }
     ]
 }
