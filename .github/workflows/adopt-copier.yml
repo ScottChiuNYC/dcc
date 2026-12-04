@@ -19,10 +19,19 @@ jobs:
         run: python -m pip install copier==9.19.1
       - name: Generate and adapt Copier template
         run: python scripts/adopt_copier_once.py
-      - name: Commit migration
+      - name: Export reviewed migration changes
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Adopt Copier Python/C++ template while preserving DCC exercises"
-          git push origin HEAD:chore/adopt-copier-pypackage-cpp
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import subprocess
+          paths = subprocess.check_output(["git", "diff", "--cached", "--name-only", "-z"]).decode().split("\x00")
+          for name in filter(None, paths):
+              path = Path(name)
+              if path.is_file():
+                  value = {"path": name, "mode": "100755" if path.stat().st_mode & 0o111 else "100644", "content": path.read_text(encoding="utf-8")}
+              else:
+                  value = {"path": name, "mode": "100644", "sha": None}
+              print("MIGRATION_FILE_JSON=" + json.dumps(value, ensure_ascii=True))
+          PY
