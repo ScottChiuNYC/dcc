@@ -1,13 +1,19 @@
-cmake_minimum_required(VERSION 3.15)
-project(dcc)
+cmake_minimum_required(VERSION 3.25)
+project(dcc VERSION 0.1.0 LANGUAGES CXX)
 
 include(CTest)
-enable_testing()
+option(BUILD_PYTHON_BINDINGS "Build the pybind11 extension" ON)
+option(BUILD_EXAMPLES "Build example programs" ON)
 
 set(CMAKE_CXX_STANDARD 23)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)     # Optional: Force CMake to error if the compiler doesn't support C++23
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_subdirectory(cpp)
-add_subdirectory(examples/cpp)
-add_subdirectory(tests/cpp)
+if(BUILD_EXAMPLES)
+    add_subdirectory(examples/cpp)
+endif()
+
+if(BUILD_TESTING)
+    add_subdirectory(tests/cpp)
+endif()

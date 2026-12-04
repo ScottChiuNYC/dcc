@@ -263,3 +263,8 @@ __marimo__/
 
 # debug information files
 *.dwo
+# Copier tooling and generated binaries
+.dev-tools/
+*.pyd
+!.codebinderignore.d/
+!.codebinderignore.d/**

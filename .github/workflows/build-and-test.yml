@@ -1,0 +1,41 @@
+name: Build and Test
+
+# Development documentation and audit-only commits do not need Linux/Windows builds.
+# For push and pull_request, GitHub skips this workflow only when ALL changed
+# files are inside docs/development/. Changes elsewhere still trigger build CI.
+on:
+  workflow_dispatch:
+  push:
+    paths-ignore:
+      - 'docs/development/**'
+  pull_request:
+    paths-ignore:
+      - 'docs/development/**'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-2022]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/tool-requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/vcpkg/archives
+            ~/AppData/Local/vcpkg/archives
+          key: vcpkg-${{ runner.os }}-${{ hashFiles('vcpkg-configuration.json', 'vcpkg-ports/**', 'scripts/tool-requirements.txt') }}
+      - name: Bootstrap pinned tools and vcpkg
+        run: python scripts/bootstrap.py
+      - name: Validate
+        run: python scripts/validate.py --wheel
