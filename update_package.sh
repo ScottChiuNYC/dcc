@@ -1,5 +1,11 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-poetry run pip uninstall -y dcc
-poetry run pip install ./dist/dcc-0.1.0-cp312-cp312-win_amd64.whl
-poetry run python -c "from dcc import Point; p = Point(0, 0); print(p.GetCoordinates())"
+shopt -s nullglob
+wheels=(dist/dcc-*.whl)
+if (( ${#wheels[@]} != 1 )); then
+    echo "Expected one built DCC wheel in dist/. Run python scripts/validate.py --wheel first." >&2
+    exit 1
+fi
+poetry run python -m pip install --force-reinstall --no-deps "${wheels[0]}"
+poetry run python -c "from dcc.dcc_core import Point; print(Point(0.0, 0.0).GetCoordinates())"
