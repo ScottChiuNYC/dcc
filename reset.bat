@@ -22,8 +22,9 @@ exit /b 0
 echo Usage: reset.bat [target^|all]
 echo.
 echo Examples:
-echo   reset.bat vector
-echo   reset.bat all
+echo   reset.bat vector   ^(clears paired vector.h and vector.cpp^)
+echo   reset.bat visitor  ^(clears scratch/visitor.cpp^)
+echo   reset.bat all      ^(only the paired cpp exercises^)
 echo.
 echo Default target is vector when omitted.
 exit /b 0

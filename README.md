@@ -6,6 +6,14 @@
 ![2025 Yearly Heatmap](yearly_heatmaps/2025.png?ts=10022025)
 
 
+Reset practice files with `reset.bat vector` (paired header/source) or `reset.bat visitor` (one `scratch/visitor.cpp` file). On Linux, use `./reset.sh visitor`. `reset all` intentionally only includes paired `cpp/` exercises, not `scratch/`. Reset empties file contents but does not delete the files. Committed versions can be restored from Git.
+
+## Recording paper C++ practice
+
+Use [practice-log.md](practice-log.md) for days when you study C++ without editing source files (for example, writing a design pattern on paper). Add a dated entry and commit it to `master`; no placeholder README edits are needed.
+
+The existing `daily_challenge` pre-commit hook updates `yearly_heatmaps/` for **local commits**. For GitHub-created commits, the independent [Update C++ Practice Heatmap workflow](.github/workflows/update-heatmap.yml) runs after pushes to `master`, calls the same pinned `daily_challenge` generator, and commits changed heatmap images. It uses the America/New_York calendar and does **not** run the Windows/Linux build/test CI. Only entries representing actual practice should be added.
+
 ## Current Copier-managed build workflow
 
 DCC was adopted in place from https://github.com/ScottChiuNYC/copier-pypackage-cpp . The original git history, dev branch, daily challenge hook, heatmaps, and exercise sources were retained.

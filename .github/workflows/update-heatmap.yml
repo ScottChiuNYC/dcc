@@ -1,0 +1,51 @@
+name: Update C++ Practice Heatmap
+
+# This is intentionally separate from the Windows/Linux build CI.
+# Remote commits do not execute the local pre-commit hook.
+on:
+  push:
+    branches: [master]
+    paths-ignore:
+      - 'yearly_heatmaps/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dcc-heatmap-master
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      TZ: America/New_York
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing daily_challenge generator
+        run: python -m pip install "git+https://github.com/ScottChiuNYC/daily_challenge.git@v0.1.4"
+      - name: Regenerate heatmaps in New York local time
+        run: |
+          # The generator uses git log's %cd and Python's date.today().
+          # Keep both on the same local calendar date without modifying the generator.
+          git config --local log.date local
+          python -c "from daily_challenge import main; main()"
+      - name: Commit regenerated heatmaps if changed
+        run: |
+          git add yearly_heatmaps/
+          if git diff --cached --quiet -- yearly_heatmaps/; then
+            echo "Heatmaps are already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update C++ practice heatmaps"
+          # Using the workflow's GITHUB_TOKEN will not trigger another push workflow.
+          git push
