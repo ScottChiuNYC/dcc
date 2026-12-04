@@ -1,14 +1,17 @@
 name: Build and Test
 
-# Development documentation and audit-only commits do not need Linux/Windows builds.
-# For push and pull_request, GitHub skips this workflow only when ALL changed
-# files are inside docs/development/. Changes elsewhere still trigger build CI.
+# Allow ordinary practice commits directly to master without running CI.
+# A merged PR is still validated via the pull_request closed event.
+# Documentation-only changes under docs/development/ remain excluded.
 on:
   workflow_dispatch:
   push:
+    branches-ignore:
+      - master
     paths-ignore:
       - 'docs/development/**'
   pull_request:
+    types: [opened, synchronize, reopened, closed]
     paths-ignore:
       - 'docs/development/**'
 
@@ -17,6 +20,8 @@ permissions:
 
 jobs:
   validate:
+    # A PR closed without merging must not start a build.
+    if: ${{ github.event_name != 'pull_request' || github.event.action != 'closed' || github.event.pull_request.merged == true }}
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
