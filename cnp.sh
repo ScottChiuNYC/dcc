@@ -12,8 +12,8 @@ export GIT_AUTHOR_DATE=$FINAL_DATE
 export GIT_COMMITTER_DATE=$FINAL_DATE
 
 # Configure git
-git config --global user.name "beginnerSC"
-git config --global user.email "25188222+beginnerSC@users.noreply.github.com"
+git config --global user.name "ScottChiuNYC"
+git config --global user.email "scott.chiu0805+scottchiunyc@gmail.com"
 
 # Commit and push
 git add *

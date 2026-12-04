@@ -26,8 +26,8 @@ set "FINAL_DATE=%year%-%month%-%day%T%COMMIT_TIME%%TZ_OFFSET%"
 set GIT_AUTHOR_DATE=%FINAL_DATE%
 set GIT_COMMITTER_DATE=%FINAL_DATE%
 
-git config --global user.name "beginnerSC"
-git config --global user.email "25188222+beginnerSC@users.noreply.github.com"
+git config --global user.name "ScottChiuNYC"
+git config --global user.email "scott.chiu0805+scottchiunyc@gmail.com"
 git add *
 git commit -m "auto save"
 git push
