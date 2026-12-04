@@ -20,7 +20,7 @@ class Swap : public Instrument {
 public:
     Swap(double rate) : rate_(rate) {}
     double GetRate() const { return rate_; }
-    void accept(InstrumentVisitor& v) { v.visit(*this); };
+    void accept(InstrumentVisitor& v) override { v.visit(*this); };
 };
 
 class Swaption : public Instrument {
@@ -28,14 +28,14 @@ class Swaption : public Instrument {
 public:
     Swaption(double strike) : strike_(strike) {}
     double GetStrike() const { return strike_; }
-    void accept(InstrumentVisitor& v) { v.visit(*this); };
+    void accept(InstrumentVisitor& v) override { v.visit(*this); };
 };
 
 class SummaryVisitor : public InstrumentVisitor {
-    void visit(const Swaption& swaption) {
+    void visit(const Swaption& swaption) override {
         std::cout << "Swaption with strike: " << swaption.GetStrike() << "\n";
     }
-    void visit(const Swap& swap) {
+    void visit(const Swap& swap) override {
         std::cout << "Swap with strike: " << swap.GetRate() << "\n";
     }
 };
