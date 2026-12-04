@@ -4,8 +4,9 @@ if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "/?" ]]; then
     echo "Usage: reset.sh [target|all]"
     echo ""
     echo "Examples:"
-    echo "  reset.sh vector"
-    echo "  reset.sh all"
+    echo "  reset.sh vector   (clears paired vector.h and vector.cpp)"
+    echo "  reset.sh visitor  (clears scratch/visitor.cpp)"
+    echo "  reset.sh all      (only the paired cpp exercises)"
     echo ""
     echo "Default target is vector when omitted."
     exit 0

@@ -6,6 +6,8 @@
 ![2025 Yearly Heatmap](yearly_heatmaps/2025.png?ts=10022025)
 
 
+Reset practice files with `reset.bat vector` (paired header/source) or `reset.bat visitor` (one `scratch/visitor.cpp` file). On Linux, use `./reset.sh visitor`. `reset all` intentionally only includes paired `cpp/` exercises, not `scratch/`. Reset empties file contents but does not delete the files. Committed versions can be restored from Git.
+
 ## Current Copier-managed build workflow
 
 DCC was adopted in place from https://github.com/ScottChiuNYC/copier-pypackage-cpp . The original git history, dev branch, daily challenge hook, heatmaps, and exercise sources were retained.
