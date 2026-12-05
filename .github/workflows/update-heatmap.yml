@@ -35,7 +35,9 @@ jobs:
         run: |
           # The generator uses git log's %cd and Python's date.today().
           # Keep both on the same local calendar date without modifying the generator.
-          git config --local log.date local
+          # format-local keeps New York wall time AND the numeric UTC offset
+          # required by daily_challenge's strptime(..., '%z').
+          git config --local log.date 'format-local:%a %b %d %H:%M:%S %Y %z'
           python -c "from daily_challenge import main; main()"
       - name: Commit regenerated heatmaps if changed
         run: |
