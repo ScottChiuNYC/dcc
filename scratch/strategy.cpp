@@ -6,24 +6,24 @@ public:
     virtual double Compute(double, double) const = 0;
 };
 
-class Left : public Integrator {
+class LeftRule : public Integrator {
 public:
     double Compute(double fa, double fb) const override { return fa; }
 };
 
-class Trapezoidal : public Integrator {
+class TrapRule : public Integrator {
 public:
     double Compute(double fa, double fb) const override { return 0.5*(fa + fb); }
 };
 
-double ComputeIntegral(const Integrator& method) {
+double Integrate(const Integrator& method) {
     return method.Compute(1, 2);
 }
 
 int main() {
-    Left left;
-    Trapezoidal trap;
+    LeftRule left;
+    TrapRule trap;
 
-    std::cout << ComputeIntegral(left) << "\n";
-    std::cout << ComputeIntegral(trap) << "\n";
+    std::cout << Integrate(left) << "\n";
+    std::cout << Integrate(trap) << "\n";
 }
