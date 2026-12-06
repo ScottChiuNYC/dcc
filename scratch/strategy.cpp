@@ -8,12 +8,12 @@ public:
 
 class Left : public Integrator {
 public:
-    double Compute(double fa, double fb) const { return fa; }
+    double Compute(double fa, double fb) const override { return fa; }
 };
 
 class Trapezoidal : public Integrator {
 public:
-    double Compute(double fa, double fb) const { return 0.5*(fa + fb); }
+    double Compute(double fa, double fb) const override { return 0.5*(fa + fb); }
 };
 
 double ComputeIntegral(const Integrator& method) {
