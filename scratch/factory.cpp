@@ -6,7 +6,7 @@
 class Model {
 public:
     virtual ~Model() = default;
-    virtual void Price() const {}
+    virtual void Price() const = 0;
 };
 
 class HW : public Model {
