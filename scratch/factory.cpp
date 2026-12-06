@@ -1,33 +1,35 @@
 #include <iostream>
 #include <memory>
 #include <string>
+#include <stdexcept>
 
 class Model {
 public:
     virtual ~Model() = default;
-    virtual void Price() = 0;
-};
-
-class Cheyette : public Model {
-public: 
-    void Price() override { std::cout << "Cheyette pricing\n"; }
+    virtual void Price() const {}
 };
 
 class HW : public Model {
-public: 
-    void Price() override { std::cout << "HW pricing\n"; }
+public:
+    void Price() const override { std::cout << "HW pricing\n"; }
 };
 
-std::shared_ptr<Model> GetModel(const std::string& model) {
-    if (model == "Cheyette") {
-        return std::make_shared<Cheyette>();
-    }
+class Cheyette : public Model {
+public:
+    void Price() const override { std::cout << "Cheyette pricing\n"; }
+};
+
+std::unique_ptr<Model> CreateModel(const std::string& model) {
     if (model == "HW") {
-        return std::make_shared<HW>();
+        return std::make_unique<HW>();
     }
+    if (model == "Cheyette") {
+        return std::make_unique<Cheyette>();
+    }
+    throw std::invalid_argument("Unknown model!");
 }
 
 int main() {
-    auto p = GetModel("Cheyette");
-    p->Price();
+    auto model = CreateModel("Cheyette");
+    model->Price();
 }
