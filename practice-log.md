@@ -8,6 +8,8 @@ Local commits still run the existing `daily_challenge` pre-commit hook. Remote c
 
 ## Entries
 
+- 2026-12-06 — C++ practice outside DCC (details not specified).
+
 <!-- Add actual sessions here, newest first. Example format:
 - YYYY-MM-DD — Paper — Reimplemented the Visitor pattern from memory.
 -->
