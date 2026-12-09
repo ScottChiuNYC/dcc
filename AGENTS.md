@@ -18,6 +18,6 @@ Interpret requests such as "I practiced C++ today; add a green dot to DCC" as a 
 
 - **Do not fabricate practice sessions**, create meaningless whitespace commits, or mark days as practiced without the owner's assertion.
 - This permission to commit directly to `master` applies **only to recording an owner's practice session**. For other code, infrastructure, or documentation changes, follow the applicable repository contribution policy and the owner's specific directions.
-- For local practice changes, `cnp.bat` / `cnp.sh` commit source changes, discard only local generated heatmap PNG differences, then pull with rebase before pushing. Do not restore or discard unrelated source edits.
+- For local practice changes, `cnp.bat` / `cnp.sh` commit source changes, discard only local generated heatmap PNG differences, then fetch and rebase with `--committer-date-is-author-date` before pushing so historical practice dates survive. Do not restore or discard unrelated source edits.
 - The Windows/Linux C++ build-and-test workflow intentionally skips direct pushes to `master`; do not enable or manually invoke it just to record practice.
 - For context and links, see `README.md`, `practice-log.md`, and `.github/workflows/update-heatmap.yml`.
