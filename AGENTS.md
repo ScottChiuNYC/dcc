@@ -11,13 +11,13 @@ Interpret requests such as "I practiced C++ today; add a green dot to DCC" as a 
    - Use only practice details the owner supplied. If no topic was given, write `C++ practice outside DCC (details not specified)`.
    - If that date is already recorded, do not add a redundant entry solely to generate another dot. One calendar day has one heatmap square.
 3. Commit the log change **directly to `master`** for this narrow recording task; no pull request is required. Preserve all other files.
-4. A remote GitHub commit does **not** run the local pre-commit hook. The separate `.github/workflows/update-heatmap.yml` runs on pushes to `master` and regenerates and commits `yearly_heatmaps/` automatically. Do **not** manually edit the PNG or alter `daily_challenge` merely to record a session.
+4. The local `daily_challenge` pre-commit hook is **disabled** so GitHub Actions is the only writer of heatmap PNGs. The separate `.github/workflows/update-heatmap.yml` runs on pushes to `master` and regenerates and commits `yearly_heatmaps/` automatically. Do **not** manually edit the PNG or alter `daily_challenge` merely to record a session.
 5. Check the updated log and, where tooling permits, the heatmap workflow result before reporting success. Distinguish "entry committed" from "heatmap image updated" when the workflow is still pending or fails.
 
 ## Safeguards and other workflows
 
 - **Do not fabricate practice sessions**, create meaningless whitespace commits, or mark days as practiced without the owner's assertion.
 - This permission to commit directly to `master` applies **only to recording an owner's practice session**. For other code, infrastructure, or documentation changes, follow the applicable repository contribution policy and the owner's specific directions.
-- The existing `daily_challenge` pre-commit hook remains available for **local** commits.
+- For local practice changes, `cnp.bat` / `cnp.sh` commit source changes, discard only local generated heatmap PNG differences, then pull with rebase before pushing. Do not restore or discard unrelated source edits.
 - The Windows/Linux C++ build-and-test workflow intentionally skips direct pushes to `master`; do not enable or manually invoke it just to record practice.
 - For context and links, see `README.md`, `practice-log.md`, and `.github/workflows/update-heatmap.yml`.
