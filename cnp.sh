@@ -23,6 +23,9 @@ else
   echo "No source changes to commit."
 fi
 
-# Bring in GitHub Actions' heatmap commit before pushing our new work.
-git pull --rebase
+# Rebase while preserving each practice commit's author date: the heatmap
+# generator reads committer dates and a plain rebase would move past dots.
+upstream="$(git rev-parse --abbrev-ref --symbolic-full-name '@{upstream}')"
+git fetch
+git rebase --committer-date-is-author-date "$upstream"
 git push
