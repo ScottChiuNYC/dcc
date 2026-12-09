@@ -1,35 +1,51 @@
-setlocal
+@echo off
+setlocal EnableExtensions
 
-:: time Zone: should be -0400 in the summer but whatever
-set "TZ_OFFSET=-0500"
-set "COMMIT_TIME=22:00:00"
+REM Always operate on the repository containing this script.
+cd /d "%~dp0"
+if errorlevel 1 goto :failed
+git rev-parse --is-inside-work-tree >nul 2>&1
+if errorlevel 1 goto :failed
 
-:: get today's date (usually YYYY-MM-DD)
-for /f "tokens=2-4 delims=/ " %%a in ('echo %date%') do (
-    set "year=%%c"
-    set "month=%%a"
-    set "day=%%b"
-)
-:: backup: if system time is in the format YYYY/MM/DD
-if "%year%"=="" (
-    for /f "tokens=1-3 delims=/ " %%a in ('echo %date%') do (
-        set "year=%%a"
-        set "month=%%b"
-        set "day=%%c"
-    )
+REM Do not change anything while a merge is unresolved.
+git rev-parse -q --verify MERGE_HEAD >nul 2>&1
+if not errorlevel 1 (
+  echo ERROR: A merge is in progress. Resolve it using git status before running cnp again.
+  exit /b 1
 )
 
-:: ISO 8601 format
-set "FINAL_DATE=%year%-%month%-%day%T%COMMIT_TIME%%TZ_OFFSET%"
+REM The GitHub Action owns generated heatmaps. Preserve all C++ source changes.
+git restore --source=HEAD --staged --worktree -- yearly_heatmaps/
+if errorlevel 1 goto :failed
 
-:: commit and push
-set GIT_AUTHOR_DATE=%FINAL_DATE%
-set GIT_COMMITTER_DATE=%FINAL_DATE%
+git add -A -- . ":(exclude)yearly_heatmaps/"
+if errorlevel 1 goto :failed
 
-git config --global user.name "ScottChiuNYC"
-git config --global user.email "scott.chiu0805+scottchiunyc@gmail.com"
-git add *
-git commit -m "auto save"
+git diff --cached --quiet
+if errorlevel 2 goto :failed
+if errorlevel 1 (
+  git config --local user.name "ScottChiuNYC"
+  if errorlevel 1 goto :failed
+  git config --local user.email "scott.chiu0805+scottchiunyc@gmail.com"
+  if errorlevel 1 goto :failed
+  git commit -m "auto save"
+  if errorlevel 1 goto :failed
+) else (
+  echo No source changes to commit.
+)
+
+REM Rebase on remote changes while preserving each practice commit's author date.
+REM The heatmap generator reads committer dates, so ordinary rebase would move dots.
+for /f "delims=" %%U in ('git rev-parse --abbrev-ref --symbolic-full-name "@{upstream}"') do set "UPSTREAM=%%U"
+if not defined UPSTREAM goto :failed
+git fetch
+if errorlevel 1 goto :failed
+git rebase --committer-date-is-author-date "%UPSTREAM%"
+if errorlevel 1 goto :failed
 git push
+if errorlevel 1 goto :failed
+exit /b 0
 
-endlocal
+:failed
+echo ERROR: cnp stopped without pushing. Run git status to see what needs attention.
+exit /b 1
