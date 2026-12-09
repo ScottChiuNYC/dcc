@@ -14,7 +14,7 @@ Use [practice-log.md](practice-log.md) for days when you study C++ without editi
 
 **GitHub Actions is the only writer of `yearly_heatmaps/*.png`.** The [Update C++ Practice Heatmap workflow](.github/workflows/update-heatmap.yml) runs after pushes to `master`, calls the pinned `daily_challenge` generator, and commits changed heatmap images. The old local `daily_challenge` pre-commit hook has been disabled to prevent binary merge conflicts. The workflow uses the America/New_York calendar and does **not** run the Windows/Linux build/test CI. Only entries representing actual practice should be added.
 
-Use `cnp.bat` (Windows) or `./cnp.sh` (Linux) for a one-command commit and push. It stages source changes (including new and deleted files), resets only locally generated heatmap PNG differences, commits with the current Git timestamp, runs `git pull --rebase` to incorporate remote heatmap commits, then pushes. It stops if a merge is already in progress or Git reports a conflict; inspect `git status` before retrying.
+Use `cnp.bat` (Windows) or `./cnp.sh` (Linux) for a one-command commit and push. It stages source changes (including new and deleted files), resets only locally generated heatmap PNG differences, commits with the current Git timestamp, fetches and rebases onto the upstream with `--committer-date-is-author-date` (to preserve historical practice dates), then pushes. It stops if a merge is already in progress or Git reports a conflict; inspect `git status` before retrying.
 
 ## Current Copier-managed build workflow
 
