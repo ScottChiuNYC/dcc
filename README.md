@@ -12,7 +12,9 @@ Reset practice files with `reset.bat vector` (paired header/source) or `reset.ba
 
 Use [practice-log.md](practice-log.md) for days when you study C++ without editing source files (for example, writing a design pattern on paper). Add a dated entry and commit it to `master`; no placeholder README edits are needed.
 
-The existing `daily_challenge` pre-commit hook updates `yearly_heatmaps/` for **local commits**. For GitHub-created commits, the independent [Update C++ Practice Heatmap workflow](.github/workflows/update-heatmap.yml) runs after pushes to `master`, calls the same pinned `daily_challenge` generator, and commits changed heatmap images. It uses the America/New_York calendar and does **not** run the Windows/Linux build/test CI. Only entries representing actual practice should be added.
+**GitHub Actions is the only writer of `yearly_heatmaps/*.png`.** The [Update C++ Practice Heatmap workflow](.github/workflows/update-heatmap.yml) runs after pushes to `master`, calls the pinned `daily_challenge` generator, and commits changed heatmap images. The old local `daily_challenge` pre-commit hook has been disabled to prevent binary merge conflicts. The workflow uses the America/New_York calendar and does **not** run the Windows/Linux build/test CI. Only entries representing actual practice should be added.
+
+Use `cnp.bat` (Windows) or `./cnp.sh` (Linux) for a one-command commit and push. It stages source changes (including new and deleted files), resets only locally generated heatmap PNG differences, commits with the current Git timestamp, runs `git pull --rebase` to incorporate remote heatmap commits, then pushes. It stops if a merge is already in progress or Git reports a conflict; inspect `git status` before retrying.
 
 ## Current Copier-managed build workflow
 
@@ -24,7 +26,7 @@ On Windows start open_vscode.bat, select Run current C++ file, and press F5. Thi
 After committing project changes, update the template with:
     copier update -a .copier-answers.pypackage-cpp.yml
 
-After a fresh clone, run pre-commit install to reactivate the heatmap hook.
+Local commits no longer generate the heatmap; the GitHub Actions workflow owns it after pushes to `master`.
 The vcpkg section below describes the previous/manual setup.
 
 ## vcpkg + GoogleTest
