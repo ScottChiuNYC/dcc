@@ -34,8 +34,13 @@ if errorlevel 1 (
   echo No source changes to commit.
 )
 
-REM Rebase on the latest remote commits (including heatmap bot commits).
-git pull --rebase
+REM Rebase on remote changes while preserving each practice commit's author date.
+REM The heatmap generator reads committer dates, so ordinary rebase would move dots.
+for /f "delims=" %%U in ('git rev-parse --abbrev-ref --symbolic-full-name "@{upstream}"') do set "UPSTREAM=%%U"
+if not defined UPSTREAM goto :failed
+git fetch
+if errorlevel 1 goto :failed
+git rebase --committer-date-is-author-date "%UPSTREAM%"
 if errorlevel 1 goto :failed
 git push
 if errorlevel 1 goto :failed
