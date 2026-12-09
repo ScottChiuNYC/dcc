@@ -1,21 +1,31 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-# Time Zone: should be -0400 in the summer but whatever
-TZ_OFFSET="-0500"
-COMMIT_TIME="22:00:00"
+# Always operate on the repository containing this script.
+cd "$(dirname "$0")"
+git rev-parse --is-inside-work-tree >/dev/null
 
-# Get today's date in YYYY-MM-DD
-FINAL_DATE=$(date +%Y-%m-%dT${COMMIT_TIME}${TZ_OFFSET})
+if git rev-parse -q --verify MERGE_HEAD >/dev/null 2>&1; then
+  echo "ERROR: A merge is already in progress. Resolve it with git status before running cnp again." >&2
+  exit 1
+fi
 
-# Set git dates
-export GIT_AUTHOR_DATE=$FINAL_DATE
-export GIT_COMMITTER_DATE=$FINAL_DATE
+# The GitHub Action is the sole writer of these generated images.
+# Discard only local generated heatmap differences, never practice source.
+git restore --source=HEAD --staged --worktree -- yearly_heatmaps/
 
-# Configure git
-git config --global user.name "ScottChiuNYC"
-git config --global user.email "scott.chiu0805+scottchiunyc@gmail.com"
+git add -A -- . ':(exclude)yearly_heatmaps/'
+if ! git diff --cached --quiet; then
+  git config --local user.name "ScottChiuNYC"
+  git config --local user.email "scott.chiu0805+scottchiunyc@gmail.com"
+  git commit -m "auto save"
+else
+  echo "No source changes to commit."
+fi
 
-# Commit and push
-git add *
-git commit -m "auto save"
+# Rebase while preserving each practice commit's author date: the heatmap
+# generator reads committer dates and a plain rebase would move past dots.
+upstream="$(git rev-parse --abbrev-ref --symbolic-full-name '@{upstream}')"
+git fetch
+git rebase --committer-date-is-author-date "$upstream"
 git push
