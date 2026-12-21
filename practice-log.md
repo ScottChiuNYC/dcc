@@ -8,6 +8,7 @@ Local commits still run the existing `daily_challenge` pre-commit hook. Remote c
 
 ## Entries
 
+- 2026-12-20 — C++ practice: Completed one LeetCode problem in C++.
 - 2026-12-19 — C++ practice outside DCC (details not specified).
 - 2026-12-15 — C++ practice outside DCC (details not specified).
 - 2026-12-06 — C++ practice outside DCC (details not specified).
